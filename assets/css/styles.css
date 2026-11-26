@@ -13,6 +13,13 @@
   --white-color: #fff;
   --body-color: hsl(219, 4%, 4%);
   --container-color: hsl(219, 4%, 7%);
+  --glass-color: hsla(0deg, 0%, 100%, 0.1);
+  --shape-color: hsla(219deg, 33%, 32%, 0.5);
+  --on-card-color: var(--white-color);
+  --header-shadow: 0 2px 4px hsl(0deg, 0%, 1%);
+  --scrollbar-bg: hsl(219, 4%, 16%);
+  --scrollbar-thumb: hsl(219, 4%, 24%);
+  --scrollbar-thumb-hover: hsl(219, 4%, 32%);
   /*======= Font and typography =======*/
   /* .5rem = 8px | 1rem = 16px */
   --body-font: "Exo", sans-serif;
@@ -28,6 +35,22 @@
   /*======= z index =======*/
   --z-tooltip: 10;
   --z-fixed: 100;
+}
+
+/*======= LIGHT THEME =======*/
+[data-theme="light"] {
+  --title-color: hsl(219, 25%, 12%);
+  --text-color: hsl(219, 10%, 35%);
+  --text-color-light: hsl(219, 8%, 50%);
+  --body-color: hsl(219, 20%, 97%);
+  --container-color: hsl(0, 0%, 100%);
+  --glass-color: hsla(0deg, 0%, 100%, 0.75);
+  --shape-color: hsla(219deg, 45%, 55%, 0.28);
+  --on-card-color: hsl(219, 25%, 12%);
+  --header-shadow: 0 2px 10px hsla(219, 30%, 20%, 0.1);
+  --scrollbar-bg: hsl(219, 15%, 88%);
+  --scrollbar-thumb: hsl(219, 12%, 70%);
+  --scrollbar-thumb-hover: hsl(219, 12%, 58%);
 }
 
 /*======= Responsive typography =======*/
@@ -53,16 +76,16 @@
 /*======= SCROLL BAR =======*/
 ::-webkit-scrollbar {
   width: 0.6rem;
-  background-color: hsl(219deg, 4%, 16%);
+  background-color: var(--scrollbar-bg);
   border-radius: 1rem;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: hsl(219deg, 4%, 24%);
+  background-color: var(--scrollbar-thumb);
   border-radius: 1rem;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: hsl(219deg, 4%, 32%);
+  background-color: var(--scrollbar-thumb-hover);
 }
 
 /*======= ANIMATIONS =======*/
@@ -92,6 +115,7 @@ body {
   font-size: var(--normal-font-size);
   background-color: var(--body-color);
   color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
 }
 
 h1,
@@ -146,7 +170,7 @@ img {
 }
 
 .shape {
-  background-color: hsla(219deg, 33%, 32%, 0.5);
+  background-color: var(--shape-color);
   filter: blur(112px);
   border-radius: 50%;
 }
@@ -199,6 +223,26 @@ img {
   color: var(--title-color);
   display: inline-flex;
 }
+.nav__actions {
+  display: flex;
+  align-items: center;
+  column-gap: 1rem;
+}
+.nav__theme {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  color: var(--title-color);
+  font-size: 1.25rem;
+  display: inline-flex;
+  cursor: pointer;
+  transition: color 0.3s, transform 0.3s;
+}
+.nav__theme:hover {
+  color: var(--first-color);
+  transform: rotate(-15deg);
+}
 .nav__logo {
   align-items: center;
   column-gap: 0.25rem;
@@ -218,7 +262,7 @@ img {
 
 @media screen and (max-width: 767px) {
   .nav__menu {
-    background-color: hsla(0deg, 0%, 100%, 0.1);
+    background-color: var(--glass-color);
     position: fixed;
     top: 0;
     right: -100%;
@@ -246,7 +290,7 @@ img {
   }
   .nav__close {
     font-size: 2rem;
-    color: var(--white-color);
+    color: var(--title-color);
     position: absolute;
     top: 1rem;
     right: 1rem;
@@ -262,7 +306,7 @@ img {
 .scroll-header {
   border-radius: 0 0 1rem 1rem;
   background-color: var(--body-color);
-  box-shadow: 0 2px 4px hsl(0deg, 0%, 1%);
+  box-shadow: var(--header-shadow);
 }
 
 /* Active link */
@@ -347,7 +391,7 @@ img {
   justify-content: center;
   justify-self: center;
   font-size: var(--small-font-size);
-  color: var(--white-color);
+  color: var(--on-card-color);
   font-weight: var(--font-medium);
 }
 .home__button::before {
@@ -387,7 +431,7 @@ img {
   position: absolute;
   right: 0;
   bottom: -2rem;
-  background-color: hsla(0deg, 0%, 100%, 0.1);
+  background-color: var(--glass-color);
   backdrop-filter: blur(16px);
   padding: 1rem 0.75rem;
   text-align: center;
@@ -454,7 +498,7 @@ img {
   align-items: center;
   column-gap: 0.5rem;
   font-size: var(--smaller-font-size);
-  color: var(--white-color);
+  color: var(--on-card-color);
 }
 .popular__data i {
   font-size: 1rem;
@@ -498,7 +542,7 @@ img {
 .features__card {
   position: absolute;
   width: 112px;
-  background-color: hsla(0deg, 0%, 100%, 0.1);
+  background-color: var(--glass-color);
   backdrop-filter: blur(16px);
   border-radius: 1.25rem;
   padding: 0.75rem 2rem;
@@ -553,7 +597,7 @@ img {
   padding: 0.75rem;
   border-radius: 0.75rem;
   background-color: var(--container-color);
-  color: var(--white-color);
+  color: var(--on-card-color);
   font-size: var(--normal-font-size);
   cursor: pointer;
   transition: 0.3s;
@@ -638,6 +682,9 @@ img {
 /*======= OFFER =======*/
 .offer {
   position: relative;
+  /* The offer background is a dark photo, so its text stays light in both themes */
+  --title-color: hsl(219, 8%, 95%);
+  --text-color: hsl(219, 8%, 75%);
 }
 .offer__container {
   grid-template-rows: max-content 224px;
@@ -676,6 +723,11 @@ img {
   width: 40px;
   opacity: 0.4;
   transition: 0.3s;
+}
+/* The white brand logos need to turn dark on the light theme */
+[data-theme="light"] .logos__img,
+[data-theme="light"] .featured__item img {
+  filter: invert(1);
 }
 .logos__img:hover {
   opacity: 1;
@@ -756,19 +808,32 @@ img {
   font-size: var(--smaller-font-size);
   color: var(--text-color-light);
 }
+.footer__credits {
+  display: block;
+  margin-top: 0.5rem;
+}
+.footer__credits-link {
+  color: var(--first-color);
+  font-weight: var(--font-medium);
+  transition: color 0.3s;
+}
+.footer__credits-link:hover {
+  color: var(--first-color-alt);
+  text-decoration: underline;
+}
 
 /*======= SCROLL UP =======*/
 .scrollup {
   position: fixed;
   right: 1rem;
   bottom: -30%;
-  background-color: hsla(0deg, 0%, 100%, 0.1);
+  background-color: var(--glass-color);
   backdrop-filter: blur(16px);
   display: inline-flex;
   padding: 0.45rem;
   border-radius: 0.5rem;
   font-size: 1.15rem;
-  color: var(--white-color);
+  color: var(--on-card-color);
   z-index: var(--z-tooltip);
   transition: 0.4s;
 }

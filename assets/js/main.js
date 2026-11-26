@@ -1,3 +1,42 @@
+/*======= THEME TOGGLE =======*/
+const themeToggle = document.getElementById("theme-toggle"),
+  themeIcon = themeToggle ? themeToggle.querySelector("i") : null;
+
+const applyTheme = (theme) => {
+  document.documentElement.setAttribute("data-theme", theme);
+  if (themeIcon) {
+    // The icon shows the theme you switch to
+    themeIcon.className = theme === "light" ? "ri-moon-line" : "ri-sun-line";
+  }
+  if (themeToggle) {
+    themeToggle.setAttribute(
+      "aria-label",
+      theme === "light" ? "Ativar modo escuro" : "Ativar modo claro"
+    );
+  }
+};
+
+applyTheme(
+  document.documentElement.getAttribute("data-theme") === "light"
+    ? "light"
+    : "dark"
+);
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const nextTheme =
+      document.documentElement.getAttribute("data-theme") === "light"
+        ? "dark"
+        : "light";
+    applyTheme(nextTheme);
+    try {
+      localStorage.setItem("elecar-theme", nextTheme);
+    } catch (e) {
+      /* Storage unavailable: the theme still applies for this visit */
+    }
+  });
+}
+
 /*======= SHOW MENU =======*/
 const navMenu = document.getElementById("nav-menu"),
   navToggle = document.getElementById("nav-toggle"),

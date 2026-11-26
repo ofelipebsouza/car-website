@@ -19,6 +19,20 @@
     <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
     <!--======= CSS =======-->
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <!-- Set the saved theme before paint to avoid a flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("elecar-theme");
+          document.documentElement.setAttribute(
+            "data-theme",
+            saved === "light" ? "light" : "dark"
+          );
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
     <title>Car Website - Responsive Design</title>
   </head>
   <body>
@@ -48,9 +62,20 @@
             <i class="ri-close-line"></i>
           </div>
         </div>
-        <!-- Toggle Button-->
-        <div class="nav__toggle" id="nav-toggle">
-          <i class="ri-menu-line"></i>
+        <!-- Theme + Toggle Buttons-->
+        <div class="nav__actions">
+          <button
+            class="nav__theme"
+            id="theme-toggle"
+            type="button"
+            aria-label="Ativar modo claro"
+            title="Alternar tema"
+          >
+            <i class="ri-sun-line"></i>
+          </button>
+          <div class="nav__toggle" id="nav-toggle">
+            <i class="ri-menu-line"></i>
+          </div>
         </div>
       </nav>
     </header>
@@ -594,7 +619,19 @@
           </ul>
         </div>
       </div>
-      <span class="footer__copy"> &#169; Bedimcode. All rights reserved. </span>
+      <span class="footer__copy">
+        &#169; Bedimcode. All rights reserved.
+        <span class="footer__credits">
+          Feito por
+          <a
+            href="https://ofelipesouza.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer__credits-link"
+            >Felipe Souza</a
+          >
+        </span>
+      </span>
     </footer>
 
     <!--======= SCROLL UP =======-->
