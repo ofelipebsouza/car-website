@@ -77,33 +77,42 @@ const scrollHeader = () => {
 };
 window.addEventListener("scroll", scrollHeader);
 /*======= POPULAR SWIPER =======*/
-let swiperPopular = new Swiper(".popular__container", {
-  loop: true,
-  spaceBetween: 24,
-  slidesPerView: "auto",
-  grabCursor: true,
-  pagination: {
-    el: ".swiper-pagination",
-    dynamicBullets: true,
-  },
-  breakpoints: {
-    768: {
-      slidesPerView: 3,
+/* Only the home page has the popular slider */
+if (typeof Swiper !== "undefined" && document.querySelector(".popular__container")) {
+  let swiperPopular = new Swiper(".popular__container", {
+    loop: true,
+    spaceBetween: 24,
+    slidesPerView: "auto",
+    grabCursor: true,
+    pagination: {
+      el: ".swiper-pagination",
+      dynamicBullets: true,
     },
-    1024: {
-      spaceBetween: 48,
+    breakpoints: {
+      768: {
+        slidesPerView: 3,
+      },
+      1024: {
+        spaceBetween: 48,
+      },
     },
-  },
-});
+  });
+}
 /*======= MIXITUP FILTER FEATURED =======*/
-let mixerFeatured = mixitup(".featured__content", {
-  selectors: {
-    target: ".featured__card",
-  },
-  animation: {
-    duration: 300,
-  },
-});
+/* Only the home page has the featured filters */
+if (
+  typeof mixitup !== "undefined" &&
+  document.querySelector(".featured__content")
+) {
+  let mixerFeatured = mixitup(".featured__content", {
+    selectors: {
+      target: ".featured__card",
+    },
+    animation: {
+      duration: 300,
+    },
+  });
+}
 
 /* Link active featured */
 const linkFeatured = document.querySelectorAll(".featured__item");
@@ -118,6 +127,7 @@ linkFeatured.forEach((l) => l.addEventListener("click", activeFeatured));
 /*======= SHOW SCROLL UP ======= */
 function scrollUp() {
   const scrollUp = document.getElementById("scroll-up");
+  if (!scrollUp) return;
   if (this.scrollY >= 350) scrollUp.classList.add("show-scroll");
   else scrollUp.classList.remove("show-scroll");
 }
@@ -133,53 +143,57 @@ function scrollActive() {
   sections.forEach((current) => {
     const sectionHeight = current.offsetHeight,
       sectionTop = current.offsetTop - 58,
-      sectionId = current.getAttribute("id");
+      sectionId = current.getAttribute("id"),
+      sectionLink = document.querySelector(
+        ".nav__menu a[href*=" + sectionId + "]"
+      );
+
+    if (!sectionLink) return;
 
     if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-      document
-        .querySelector(".nav__menu a[href*=" + sectionId + "]")
-        .classList.add("active-link");
+      sectionLink.classList.add("active-link");
     } else {
-      document
-        .querySelector(".nav__menu a[href*=" + sectionId + "]")
-        .classList.remove("active-link");
+      sectionLink.classList.remove("active-link");
     }
   });
 }
 window.addEventListener("scroll", scrollActive);
 
 /*======= SCROLL REVEAL ANIMATION ======= */
-const sr = ScrollReveal({
-  origin: "top",
-  distance: "60px",
-  duration: 2500,
-  delay: 400,
-  // reset: true
-});
+/* Only runs on pages that load the ScrollReveal library */
+if (typeof ScrollReveal !== "undefined") {
+  const sr = ScrollReveal({
+    origin: "top",
+    distance: "60px",
+    duration: 2500,
+    delay: 400,
+    // reset: true
+  });
 
-// HOME
-sr.reveal(`.home__title`);
-sr.reveal(`.home__subtitle`, { delay: 500 });
-sr.reveal(`.home__elec`, { delay: 600 });
-sr.reveal(`.home__img`, { delay: 600 });
-sr.reveal(`.home__car-data`, { delay: 900, interval: 100, origin: "bottom" });
-sr.reveal(`.home__button`, { delay: 1000, origin: "bottom" });
-// ABOUT
-sr.reveal(`.about__group`, { origin: "left" });
-sr.reveal(`.about__data`, { origin: "right" });
-// POPULAR
-sr.reveal(`.popular__container`);
-// FEATURES
-sr.reveal(`.features__img`);
-sr.reveal(`.features__map`, { delay: 600, origin: "bottom" });
-sr.reveal(`.features__card`, { interval: 300 });
-// FEATURED
-sr.reveal(`.featured__filters`);
-sr.reveal(`.featured__card`, { interval: 100 });
-// OFFER
-sr.reveal(`.offer__data`, { origin: "left" });
-sr.reveal(`.offer__img`, { origin: "right" });
-// LOGOS
-sr.reveal(`.logos__content`, { interval: 100 });
-// FOOTER
-sr.reveal(`.footer__content`, { interval: 100 });
+  // HOME
+  sr.reveal(`.home__title`);
+  sr.reveal(`.home__subtitle`, { delay: 500 });
+  sr.reveal(`.home__elec`, { delay: 600 });
+  sr.reveal(`.home__img`, { delay: 600 });
+  sr.reveal(`.home__car-data`, { delay: 900, interval: 100, origin: "bottom" });
+  sr.reveal(`.home__button`, { delay: 1000, origin: "bottom" });
+  // ABOUT
+  sr.reveal(`.about__group`, { origin: "left" });
+  sr.reveal(`.about__data`, { origin: "right" });
+  // POPULAR
+  sr.reveal(`.popular__container`);
+  // FEATURES
+  sr.reveal(`.features__img`);
+  sr.reveal(`.features__map`, { delay: 600, origin: "bottom" });
+  sr.reveal(`.features__card`, { interval: 300 });
+  // FEATURED
+  sr.reveal(`.featured__filters`);
+  sr.reveal(`.featured__card`, { interval: 100 });
+  // OFFER
+  sr.reveal(`.offer__data`, { origin: "left" });
+  sr.reveal(`.offer__img`, { origin: "right" });
+  // LOGOS
+  sr.reveal(`.logos__content`, { interval: 100 });
+  // FOOTER
+  sr.reveal(`.footer__content`, { interval: 100 });
+}
